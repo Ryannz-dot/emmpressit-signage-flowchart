@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emmpressit Signage Website Structure Flow Chart</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #66727f;
+      --line: #c8d0d8;
+      --surface: #ffffff;
+      --paper: #f5f7f4;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --gold: #d99b2b;
+      --blue: #315a8c;
+      --red: #b4533a;
+      --shadow: 0 18px 50px rgba(23, 33, 43, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(23, 33, 43, 0.045) 1px, transparent 1px),
+        linear-gradient(rgba(23, 33, 43, 0.045) 1px, transparent 1px),
+        var(--paper);
+      background-size: 28px 28px;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.4;
+    }
+
+    header {
+      padding: 38px 36px 18px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 1100px;
+      margin: 0;
+      font-size: clamp(34px, 5vw, 68px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .intro {
+      max-width: 850px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    main {
+      padding: 18px 36px 52px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    button {
+      border: 1px solid rgba(15, 118, 110, 0.35);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--accent-dark);
+      padding: 10px 14px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      gap: 7px;
+      align-items: center;
+      padding: 7px 9px;
+      border: 1px solid rgba(23, 33, 43, 0.1);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .dot.money { background: var(--gold); }
+    .dot.service { background: var(--blue); }
+    .dot.local { background: var(--red); }
+
+    .chart-shell {
+      overflow-x: auto;
+      padding: 18px;
+      border: 1px solid rgba(23, 33, 43, 0.1);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.68);
+      box-shadow: var(--shadow);
+    }
+
+    .chart {
+      min-width: 1180px;
+      position: relative;
+      padding: 22px 22px 28px;
+    }
+
+    .home-row {
+      display: flex;
+      justify-content: center;
+      position: relative;
+      padding-bottom: 38px;
+    }
+
+    .home-row::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 2px;
+      height: 38px;
+      background: var(--line);
+      transform: translateX(-50%);
+    }
+
+    .node {
+      border: 1px solid rgba(23, 33, 43, 0.14);
+      border-left: 6px solid var(--accent);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 10px 26px rgba(23, 33, 43, 0.09);
+      padding: 13px 14px;
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+
+    .node:hover {
+      border-color: rgba(15, 118, 110, 0.35);
+      box-shadow: 0 16px 34px rgba(23, 33, 43, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .node.home {
+      width: 460px;
+      border-left-color: var(--accent);
+      text-align: center;
+    }
+
+    .node .label {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.18;
+    }
+
+    .node .meta {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    .branches {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+      position: relative;
+      padding-top: 42px;
+    }
+
+    .branches::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 8.3%;
+      right: 8.3%;
+      height: 2px;
+      background: var(--line);
+    }
+
+    .branch {
+      position: relative;
+      display: grid;
+      align-content: start;
+      gap: 11px;
+    }
+
+    .branch::before {
+      content: "";
+      position: absolute;
+      top: -42px;
+      left: 50%;
+      width: 2px;
+      height: 42px;
+      background: var(--line);
+      transform: translateX(-50%);
+    }
+
+    .branch-title {
+      min-height: 75px;
+      border-left-color: var(--accent);
+    }
+
+    .branch-title.money,
+    .branch.money .child {
+      border-left-color: var(--gold);
+    }
+
+    .branch-title.service,
+    .branch.service .child {
+      border-left-color: var(--blue);
+    }
+
+    .branch-title.local,
+    .branch.local .child {
+      border-left-color: var(--red);
+    }
+
+    .child {
+      min-height: 58px;
+      padding: 11px 12px;
+    }
+
+    .child .label {
+      font-size: 13px;
+    }
+
+    .child .meta {
+      font-size: 11px;
+    }
+
+    .optional {
+      border-style: dashed;
+      background: #fffaf0;
+    }
+
+    .flow-notes {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .panel {
+      border: 1px solid rgba(23, 33, 43, 0.1);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.76);
+      padding: 20px;
+      box-shadow: 0 12px 34px rgba(23, 33, 43, 0.08);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 23px;
+      letter-spacing: 0;
+    }
+
+    .seo-flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      align-items: stretch;
+      margin-top: 16px;
+    }
+
+    .flow-step {
+      position: relative;
+      min-height: 96px;
+      border: 1px solid rgba(23, 33, 43, 0.12);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 13px 12px;
+    }
+
+    .flow-step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -15px;
+      width: 17px;
+      height: 2px;
+      background: var(--line);
+    }
+
+    .flow-step strong {
+      display: block;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    .flow-step span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    ul {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    .print-note {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      header,
+      main {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .chart {
+        min-width: 960px;
+      }
+
+      .flow-notes,
+      .seo-flow {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-step:not(:last-child)::after {
+        display: none;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      header {
+        padding-top: 16px;
+      }
+
+      .toolbar,
+      .print-note {
+        display: none;
+      }
+
+      .chart-shell,
+      .panel {
+        box-shadow: none;
+      }
+
+      .chart-shell {
+        overflow: visible;
+      }
+
+      .chart {
+        transform: scale(0.75);
+        transform-origin: top left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Emmpressit signage microsite</p>
+    <h1>Website structure flow chart</h1>
+    <p class="intro">A visual sitemap for the Melbourne signage microsite, showing the main hubs, money pages, service pages, location pages, project content, blog support, and quote conversion path.</p>
+  </header>
+
+  <main>
+    <div class="toolbar" aria-label="Page tools">
+      <button type="button" onclick="window.print()">Print / Save as PDF</button>
+      <div class="legend" aria-label="Legend">
+        <span><i class="dot"></i> Main hubs</span>
+        <span><i class="dot money"></i> Money pages</span>
+        <span><i class="dot service"></i> Services</span>
+        <span><i class="dot local"></i> Locations</span>
+      </div>
+    </div>
+
+    <section class="chart-shell" aria-label="Website structure chart">
+      <div class="chart">
+        <div class="home-row">
+          <div class="node home">
+            <span class="label">Homepage</span>
+            <span class="meta">Melbourne Signage &amp; Installation Specialists<br>Target: Melbourne signage</span>
+          </div>
+        </div>
+
+        <div class="branches">
+          <div class="branch money">
+            <div class="node branch-title money">
+              <span class="label">Business Signage Hub</span>
+              <span class="meta">/business-signage</span>
+            </div>
+            <div class="node child"><span class="label">Digital Signage</span><span class="meta">LED, screens, menu boards</span></div>
+            <div class="node child"><span class="label">Vehicle Signage</span><span class="meta">Wraps, fleet branding</span></div>
+            <div class="node child"><span class="label">Corporate Signage</span><span class="meta">Reception, brand signs</span></div>
+            <div class="node child"><span class="label">Custom Signage</span><span class="meta">Bespoke fabricated signs</span></div>
+            <div class="node child"><span class="label">Office Signage</span><span class="meta">Interior and workplace signs</span></div>
+            <div class="node child"><span class="label">Shop Signage</span><span class="meta">Shopfront and fascia signs</span></div>
+            <div class="node child"><span class="label">Wayfinding Signage</span><span class="meta">Directional systems</span></div>
+            <div class="node child"><span class="label">Building Signage</span><span class="meta">Illuminated, pylon, tower</span></div>
+            <div class="node child"><span class="label">Commercial Signage</span><span class="meta">Multi-site and premises signs</span></div>
+          </div>
+
+          <div class="branch service">
+            <div class="node branch-title service">
+              <span class="label">Services Hub</span>
+              <span class="meta">/services</span>
+            </div>
+            <div class="node child optional"><span class="label">Vehicle Signage Service</span><span class="meta">Optional: merge or reposition</span></div>
+            <div class="node child"><span class="label">Retail Signage</span><span class="meta">In-store, POS, campaigns</span></div>
+            <div class="node child"><span class="label">Construction Signage</span><span class="meta">Site boards, hoarding, safety</span></div>
+            <div class="node child"><span class="label">Event Signage</span><span class="meta">Banners, displays, media walls</span></div>
+            <div class="node child"><span class="label">Signage Installation</span><span class="meta">Professional install and fitting</span></div>
+          </div>
+
+          <div class="branch local">
+            <div class="node branch-title local">
+              <span class="label">Locations Hub</span>
+              <span class="meta">/locations</span>
+            </div>
+            <div class="node child"><span class="label">Signage Dandenong</span><span class="meta">Industrial and commercial focus</span></div>
+            <div class="node child"><span class="label">Signage Elwood</span><span class="meta">Boutique and hospitality focus</span></div>
+            <div class="node child"><span class="label">Signage Brighton</span><span class="meta">Retail and professional focus</span></div>
+            <div class="node child"><span class="label">Signage Richmond</span><span class="meta">Retail, office, warehouse</span></div>
+            <div class="node child"><span class="label">Signage Melbourne CBD</span><span class="meta">City building and office signs</span></div>
+            <div class="node child"><span class="label">Signage Geelong</span><span class="meta">Retail, industrial, vehicles</span></div>
+            <div class="node child"><span class="label">Signage St Kilda</span><span class="meta">Hospitality and tourism focus</span></div>
+            <div class="node child"><span class="label">Signage Western Suburbs</span><span class="meta">Warehouse, retail, vehicle signs</span></div>
+          </div>
+
+          <div class="branch">
+            <div class="node branch-title">
+              <span class="label">Showcase / Projects</span>
+              <span class="meta">/projects</span>
+            </div>
+            <div class="node child"><span class="label">Projects Hub</span><span class="meta">Gallery of recent work</span></div>
+            <div class="node child"><span class="label">Project Detail Pages</span><span class="meta">Signage type + suburb + result</span></div>
+            <div class="node child"><span class="label">Project Internal Links</span><span class="meta">Money page + service + location</span></div>
+          </div>
+
+          <div class="branch">
+            <div class="node branch-title">
+              <span class="label">About Us</span>
+              <span class="meta">/about</span>
+            </div>
+            <div class="node child"><span class="label">Who We Are</span><span class="meta">Local signage team</span></div>
+            <div class="node child"><span class="label">End-to-End Approach</span><span class="meta">Consult, design, produce, install</span></div>
+            <div class="node child"><span class="label">Why It Matters</span><span class="meta">Trust, compliance, durability</span></div>
+          </div>
+
+          <div class="branch">
+            <div class="node branch-title">
+              <span class="label">Blog Hub</span>
+              <span class="meta">/blog</span>
+            </div>
+            <div class="node child"><span class="label">Signage Cost in Melbourne</span><span class="meta">Supports business hub</span></div>
+            <div class="node child"><span class="label">ACM vs Corflute</span><span class="meta">Supports materials and builders</span></div>
+            <div class="node child"><span class="label">Council Approval</span><span class="meta">Supports installation/building</span></div>
+            <div class="node child"><span class="label">Best Signage for Builders</span><span class="meta">Supports construction signage</span></div>
+            <div class="node child"><span class="label">Signage Materials Explained</span><span class="meta">Pillar article</span></div>
+            <div class="node child"><span class="label">Vehicle Wrap Vinyl Lifespan</span><span class="meta">Supports vehicle signage</span></div>
+            <div class="node child"><span class="label">Best Retail Store Signage</span><span class="meta">Supports retail/shop pages</span></div>
+            <div class="node child"><span class="label">Signage Maintenance Guide</span><span class="meta">Supports installation/support</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="flow-notes" aria-label="SEO linking notes">
+      <div class="panel">
+        <h2>SEO linking flow</h2>
+        <div class="seo-flow">
+          <div class="flow-step"><strong>Homepage</strong><span>Links to Business Signage, Services, Locations, Projects, About, and Blog.</span></div>
+          <div class="flow-step"><strong>Hubs</strong><span>Organize page groups and pass authority to commercial pages.</span></div>
+          <div class="flow-step"><strong>Money Pages</strong><span>Target high-intent signage searches and push quote enquiries.</span></div>
+          <div class="flow-step"><strong>Projects</strong><span>Connect signage type, suburb, proof, and outcome.</span></div>
+          <div class="flow-step"><strong>CTA</strong><span>Every page ends with one clear quote action.</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Implementation notes</h2>
+        <ul>
+          <li>Replace the optional duplicate vehicle service page or target it around fitting and installation intent.</li>
+          <li>Make each location page unique with real jobs, nearby suburbs, and local business examples.</li>
+          <li>Use project pages as proof and link them back to matching service, money, and location pages.</li>
+          <li>Publish blog posts steadily and use them to support the commercial pages.</li>
+        </ul>
+        <p class="print-note">Tip: use the print button to save this chart as a PDF.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
